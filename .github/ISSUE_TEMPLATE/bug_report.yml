@@ -1,0 +1,22 @@
+name: Bug report
+description: Report broken links, incorrect trigger behavior, or script errors in luxury-rust
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: Describe the issue clearly, including the agent (Claude Code, Codex, Cursor, Gemini CLI, Antigravity) and prompt used.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Prompt used...
+        2. Observed behavior...
+        3. Expected behavior...
+    validations:
+      required: true

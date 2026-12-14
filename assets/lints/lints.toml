@@ -1,0 +1,73 @@
+# Luxury Rust drop-in lints (adapted from BeautifulRust)
+#
+# Paste into Cargo.toml under [lints], or use [workspace.lints] at the workspace
+# root and add `[lints] workspace = true` to every member crate.
+# Enforce strictly in CI with:
+#
+#     cargo clippy --workspace --all-targets --all-features -- -D warnings
+#
+# Silence a justified lint locally with a reason (requires rust-version >= 1.81):
+#
+#     #[expect(clippy::unwrap_used, reason = "literal regex is statically valid")]
+#
+# Lints marked [lib] apply primarily to public library crates; binaries may relax them.
+
+[lints.rust]
+unsafe_code = "forbid"                    # 100% Safe Rust by default (relax only for audited FFI)
+unsafe_op_in_unsafe_fn = "warn"           # each unsafe op needs its own unsafe block when relaxed
+missing_debug_implementations = "warn"    # every public type implements Debug
+missing_docs = "warn"                     # [lib] document every public item
+unreachable_pub = "warn"                  # pub items that aren't actually exported
+rust_2018_idioms = { level = "warn", priority = -1 } # 2018-edition idioms, e.g. Formatter<'_>
+
+[lints.clippy]
+# Groups first, at lower priority so individual settings below override cleanly.
+all = { level = "warn", priority = -1 }
+pedantic = { level = "warn", priority = -1 }
+
+# Panics: return errors, and give every intentional invariant check a reason.
+unwrap_used = "warn"                      # use ?, or expect("why this cannot fail")
+expect_used = "allow"                     # expect with a descriptive reason is sanctioned
+panic_in_result_fn = "warn"               # a fn returning Result shouldn't also panic
+missing_panics_doc = "warn"               # [lib] document reachable panics under # Panics
+missing_errors_doc = "warn"               # [lib] document failures under # Errors
+missing_assert_message = "warn"           # assert! explains what went wrong
+
+# Suppressions must explain themselves and expire when no longer needed.
+allow_attributes = "warn"                 # prefer #[expect] over #[allow] (rustc 1.81+)
+allow_attributes_without_reason = "warn"  # every suppression states why (rustc 1.81+)
+
+# Unsafe must be justified if ever relaxed in a boundary crate.
+undocumented_unsafe_blocks = "warn"       # // SAFETY: comment on every unsafe block
+multiple_unsafe_ops_per_block = "warn"    # one unsafe operation per block
+
+# API shape.
+fn_params_excessive_bools = "warn"        # bool parameters: use an enum or split methods
+struct_excessive_bools = "warn"           # many bool fields: use enums or bitflags
+clone_on_ref_ptr = "warn"                 # write Arc::clone(&x) so shared clones stay explicit
+redundant_clone = "warn"                  # clone whose original is never used again
+rc_buffer = "warn"                        # Rc<String> / Rc<Vec<T>>: use Rc<str> / Rc<[T]>
+
+# Evolution.
+exhaustive_enums = "warn"                 # [lib] exported enums are #[non_exhaustive]
+
+# Idioms.
+string_add = "warn"                       # build strings with format! or push_str, not +
+wildcard_imports = "warn"                 # no glob imports (use super::* in tests is allowed)
+
+# Output and debugging leftovers.
+dbg_macro = "warn"
+todo = "warn"
+print_stdout = "warn"                     # [lib] libraries trace/log; they don't println!
+print_stderr = "warn"                     # [lib] libraries trace/log; they don't eprintln!
+
+# Casts that silently lose information.
+as_conversions = "warn"                   # prefer From / TryFrom
+cast_possible_truncation = "warn"
+cast_sign_loss = "warn"
+
+# Pedantic lints that are mostly noise in practice or conflict with these guidelines.
+module_name_repetitions = "allow"
+must_use_candidate = "allow"
+module_inception = "allow"                # leaf module named after its main item is fine
+enum_glob_use = "allow"                   # use Enum::* inside a matching function

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Luxury Rust"
+  short_description: "Zero-Stop Safe Rust rewrites, Clean/Hexagonal craft, PGO optimization, and conditional GPUI"
+  default_prompt: "Use $luxury-rust to rewrite this project in 100% Safe Rust or build, optimize, and review Rust code following Clean/Hexagonal standards."

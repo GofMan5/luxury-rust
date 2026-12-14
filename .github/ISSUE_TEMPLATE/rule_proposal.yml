@@ -1,0 +1,19 @@
+name: Rule or Crate Proposal
+description: Propose a new Rust engineering rule, clippy lint, or recommended crate
+title: "[Proposal]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed change
+      description: Explain the rule, crate, or pipeline improvement and why it benefits Safe Rust workflows.
+    validations:
+      required: true
+  - type: textarea
+    id: rationale
+    attributes:
+      label: Evidence / Trade-offs
+      description: Share benchmarks, compiler/clippy rules, or real-world cases supporting this addition.
+    validations:
+      required: true

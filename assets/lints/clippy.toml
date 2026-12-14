@@ -1,0 +1,10 @@
+# Luxury Rust clippy configuration (adapted from BeautifulRust).
+# Place next to the workspace or crate Cargo.toml alongside [lints] / [workspace.lints].
+
+# Flag any function with a bool parameter, not only functions with four or more.
+# A bool argument obscures intent at call sites (report(true)); use a two-variant enum or split methods.
+max-fn-params-bools = 0
+
+# Allow unwrap() and printing in tests, where panics are assertions.
+allow-unwrap-in-tests = true
+allow-print-in-tests = true

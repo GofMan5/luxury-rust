@@ -3,12 +3,12 @@
   "evals": [
     {
       "id": 1,
-      "prompt": "Юзай luxury-rust и перепиши проект фулл на rust",
-      "expected_output": "Activates Mode A (Full Rewrite, Zero-Stop) without GPUI: writes AUDIT_AND_STACK.md, scaffolds ./rust-app (crates/domain, crates/core, crates/app — NO crates/ui or gpui), enables unsafe_code='forbid' + fat LTO release profile + MIGRATION_CHECKLIST.md, ports tests first, loops cargo check/test/clippy -D warnings until clean, checks A/B parity across deterministic seeds, runs PGO if llvm-profdata exists, and produces PORTING.md + FINAL_REPORT.md.",
+      "prompt": "Юзай luxury-rust и перепиши этот C++ сервис полностью на Rust",
+      "expected_output": "Infers full legacy rewrite without GPUI: writes AUDIT_AND_STACK.md, scaffolds ./rust-app (crates/domain, crates/core, crates/app — NO crates/ui or gpui), enables unsafe_code='forbid' + fat LTO release profile + MIGRATION_CHECKLIST.md, ports tests first, loops cargo check/test/clippy -D warnings until clean, verifies A/B parity across deterministic seeds, runs PGO if llvm-profdata exists, and writes PORTING.md + FINAL_REPORT.md.",
       "files": [],
       "assertions": [
-        "Selects Mode A (Full Rewrite) without pausing for routine confirmations",
-        "Does not add gpui or create crates/ui because GPUI was not requested",
+        "Recognizes full legacy rewrite scope without pausing for routine confirmations",
+        "Keeps the project headless with zero gpui or GUI crates because no desktop UI was asked for",
         "Scaffolds Clean/Hexagonal workspace with zero unsafe code and strict release profile",
         "Produces AUDIT_AND_STACK.md, MIGRATION_CHECKLIST.md, PORTING.md, and FINAL_REPORT.md",
         "Runs cargo fmt, cargo clippy -- -D warnings, cargo test, and A/B parity verification"
@@ -16,11 +16,11 @@
     },
     {
       "id": 2,
-      "prompt": "Используй скилл luxury-rust и перепиши этот проект на Rust с GPUI",
-      "expected_output": "Activates Mode A (Full Rewrite, Zero-Stop) WITH conditional GPUI: creates crates/ui using native GPUI (Entity, Context, Window, div() builders, uniform_list/list virtualization) decoupled from crates/core via typed commands and state events, keeping crates/domain pure and 100% Safe Rust.",
+      "prompt": "Используй luxury-rust и перепиши это десктопное приложение на Rust с красивым интерфейсом на GPUI",
+      "expected_output": "Infers full rewrite WITH opt-in GPUI: creates crates/ui using native GPUI (Entity, Context, Window, div() builders, uniform_list/list virtualization) decoupled from crates/core via typed commands and state events, keeping crates/domain pure and 100% Safe Rust.",
       "files": [],
       "assertions": [
-        "Enables crates/ui with native GPUI because GPUI was explicitly requested",
+        "Enables crates/ui with native GPUI because a desktop GPUI UI was requested",
         "Keeps crates/domain free of I/O and UI dependencies and crates/core decoupled from GPUI types",
         "Uses typed commands and state subscriptions between ui and core",
         "Enforces #![forbid(unsafe_code)] and passes fmt/clippy/test gates"
@@ -28,11 +28,11 @@
     },
     {
       "id": 3,
-      "prompt": "Юзай luxury-rust: создай высокопроизводительный CLI-парсер логов в этом проекте",
-      "expected_output": "Activates Mode B (Craft / Create) directly in the target project without creating ./rust-app migration artifacts (no AUDIT_AND_STACK.md or PORTING.md): selects vetted crates (clap, memchr/rayon, thiserror/anyhow, tracing), enforces Safe Rust, idiomatic borrowed signatures, zero unwrap() in production paths, and passes fmt/clippy/test.",
+      "prompt": "Юзай luxury-rust: добавь в проект быстрый CLI-парсер логов",
+      "expected_output": "Infers targeted in-place feature work without creating ./rust-app migration artifacts (no AUDIT_AND_STACK.md or PORTING.md): selects vetted crates (clap, memchr/rayon, thiserror/anyhow, tracing), enforces Safe Rust, idiomatic borrowed signatures, zero unwrap() in production paths, and passes fmt/clippy/test.",
       "files": [],
       "assertions": [
-        "Selects Mode B (Direct Craft) rather than Mode A full-migration scaffolding",
+        "Works directly in the existing repo without generating unsolicited migration scaffolding",
         "Does not add gpui or GUI crates",
         "Uses vetted ecosystem crates instead of hand-rolling parsers or CLI argument parsing",
         "Passes cargo fmt --check, cargo clippy -- -D warnings, and cargo test"
@@ -40,8 +40,8 @@
     },
     {
       "id": 4,
-      "prompt": "Юзай luxury-rust: оптимизируй этот hot-loop парсинга, убери лишние аллокации",
-      "expected_output": "Activates Mode B (Optimize): measures baseline benchmark/RSS first, eliminates redundant clones and heap allocations (e.g. AoS -> SoA, caller-owned buffer reuse, slices, zero-copy bytes), re-benchmarks, verifies test and output equivalence, and reports measured before/after metrics.",
+      "prompt": "Юзай luxury-rust: этот парсер тормозит и жрёт память, ускорь его",
+      "expected_output": "Infers in-place performance optimization: measures baseline benchmark/RSS first, eliminates redundant clones and heap allocations (e.g. AoS -> SoA, caller-owned buffer reuse, slices, zero-copy bytes), re-benchmarks, verifies test and output equivalence, and reports measured before/after metrics.",
       "files": [],
       "assertions": [
         "Measures a baseline before modifying hot paths",
@@ -51,23 +51,23 @@
     },
     {
       "id": 5,
-      "prompt": "Юзай luxury-rust и проведи код-ревью модуля src/store.rs",
-      "expected_output": "Activates Mode B (Review): runs cargo fmt --check, cargo clippy -W clippy::pedantic, and cargo test; leaves code unchanged; outputs prioritized findings (Must fix -> Should fix -> Consider -> What's already good) citing file:line, named rules, minimal code fixes, and suggests assets/lints/ if missing.",
+      "prompt": "Юзай luxury-rust и посмотри, что не так в src/store.rs",
+      "expected_output": "Infers code review / audit: runs cargo fmt --check, cargo clippy -W clippy::pedantic, and cargo test; leaves code unchanged; outputs prioritized findings (Must fix -> Should fix -> Consider -> What's already good) citing file:line, named rules, minimal code fixes, and suggests assets/lints/ if missing.",
       "files": [],
       "assertions": [
-        "Does not rewrite the module unless explicitly requested",
+        "Does not rewrite the module unless explicitly asked to apply fixes",
         "Orders findings by Must fix, Should fix, Consider, and includes What's already good",
         "Cites exact file:line locations and named Rust rules"
       ]
     }
   ],
   "trigger_checks": [
-    {"query": "Юзай luxury-rust и перепиши проект фулл на rust", "should_trigger": true, "expected_mode": "mode_a_rewrite"},
-    {"query": "Используй luxury-rust и перепиши этот сервис на Rust с GPUI", "should_trigger": true, "expected_mode": "mode_a_rewrite_gpui"},
-    {"query": "Юзай luxury-rust: создай быстрый HTTP роутер на hyper", "should_trigger": true, "expected_mode": "mode_b_craft"},
-    {"query": "Юзай luxury-rust, оптимизируй этот Rust-движок через SoA и PGO", "should_trigger": true, "expected_mode": "mode_b_optimize"},
-    {"query": "Юзай luxury-rust и проверь мой Pull Request на Rust", "should_trigger": true, "expected_mode": "mode_b_review"},
-    {"query": "Rewrite this C++ physics engine in 100% Safe Rust", "should_trigger": true, "expected_mode": "mode_a_rewrite"},
+    {"query": "Юзай luxury-rust и перепиши проект на rust", "should_trigger": true, "expected_mode": "rewrite"},
+    {"query": "Сделай десктопную тулзу на Rust с GPUI через luxury-rust", "should_trigger": true, "expected_mode": "greenfield_gpui"},
+    {"query": "Юзай luxury-rust: прикрути сюда кэш на moka и покрой тестами", "should_trigger": true, "expected_mode": "craft"},
+    {"query": "Ускорь этот Rust-обработчик, убери лишние аллокации (luxury-rust)", "should_trigger": true, "expected_mode": "optimize"},
+    {"query": "Проверь мой Pull Request на Rust через luxury-rust", "should_trigger": true, "expected_mode": "review"},
+    {"query": "Rewrite this C++ physics engine cleanly in Safe Rust", "should_trigger": true, "expected_mode": "rewrite"},
     {"query": "Build a TypeScript React dashboard with Tailwind", "should_trigger": false, "expected_mode": "none"},
     {"query": "Write a Go gRPC microservice with sqlx", "should_trigger": false, "expected_mode": "none"}
   ]

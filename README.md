@@ -2,9 +2,9 @@
 
 # Luxury Rust
 
-**An autonomous, dual-mode Agent Skill for 100% Safe Rust architecture, Zero-Stop project rewrites, SoA/SIMD/PGO performance engineering, and strict Rust code craft.**
+**An autonomous, intent-adaptive Agent Skill for 100% Safe Rust architecture, Zero-Stop project rewrites, SoA/SIMD/PGO performance engineering, and strict Rust code craft.**
 
-Rewrite entire legacy codebases end-to-end — or build, optimize, and review Rust systems directly — with Clean/Hexagonal boundaries, battle-tested crates, and strictly opt-in native GPUI.
+Rewrite entire legacy codebases end-to-end — or build, optimize, and review Rust systems directly in place — with Clean/Hexagonal boundaries, battle-tested crates, and strictly opt-in native GPUI.
 
 [![Agent Skills](https://img.shields.io/badge/Agent%20Skills-compatible-111827?style=flat-square)](https://agentskills.io/)
 [![Safe Rust](https://img.shields.io/badge/Rust-100%25%20Safe-dea584?style=flat-square&logo=rust&logoColor=white)](assets/lints/lints.toml)
@@ -12,33 +12,32 @@ Rewrite entire legacy codebases end-to-end — or build, optimize, and review Ru
 [![License: MIT](https://img.shields.io/badge/license-MIT-22a06b?style=flat-square)](LICENSE)
 [![GitHub stars](https://img.shields.io/github/stars/GofMan5/luxury-rust?style=flat-square&color=da9d24)](https://github.com/GofMan5/luxury-rust/stargazers)
 
-[Install](#install) &nbsp; / &nbsp; [Triggers & Modes](#triggers--modes) &nbsp; / &nbsp; [Architecture](#architecture) &nbsp; / &nbsp; [Included Skills](#whats-included) &nbsp; / &nbsp; [Tools & Lints](#tools--lints) &nbsp; / &nbsp; [Русская версия](README.ru.md)
+[Install](#install) &nbsp; / &nbsp; [How It Adapts](#how-it-adapts) &nbsp; / &nbsp; [Architecture](#architecture) &nbsp; / &nbsp; [Included Skills](#whats-included) &nbsp; / &nbsp; [Tools & Lints](#tools--lints) &nbsp; / &nbsp; [Русская версия](README.ru.md)
 
 </div>
 
 ---
 
 ```text
-                        USER PROMPT
+                        TASK INTENT
                              │
-         ┌───────────────────┴───────────────────┐
-         ▼                                       ▼
-   MODE A: REWRITE                         MODE B: CRAFT
-   ("перепиши на rust" /                   ("создай / оптимизируй /
-    "rewrite to Rust")                      проверь" / build / review)
-         │                                       │
-         ├─► 01 Audit & Stack (AUDIT_AND_STACK)  ├─► Build / Refactor (Idiomatic Rust)
-         ├─► 02 Workspace (./rust-app)           ├─► Optimize (SoA · SIMD · PGO)
-         ├─► 03 Self-Healing Loop & A/B Parity   └─► Review (Must / Should / Consider)
-         └─► 04 PGO + LTO & FINAL_REPORT
+         ┌───────────────────┼───────────────────┐
+         ▼                   ▼                   ▼
+   LEGACY REWRITE      GREENFIELD APP      IN-PLACE CRAFT
+   (port/migrate)     (new Clean App)     (build / opt / review)
+         │                   │                   │
+         ├─► Audit & Stack   ├─► domain/core     ├─► Idiomatic Safe Rust
+         ├─► ./rust-app      ├─► (opt) ui + app  ├─► SoA · SIMD · PGO
+         ├─► A/B Parity      └─► Strict Lints    └─► Prioritized Audit
+         └─► PGO + Report
                              │
-                GPUI explicitly requested?
+                Desktop GUI / GPUI needed?
                ┌─────────────┴─────────────┐
               YES                         NO
        crates/ui (GPUI)            Pure CLI / Service / Lib
 ```
 
-Most Rust skills cover only one slice of engineering — either style guidelines, code review, or migration checklists. **Luxury Rust** unifies them into one coherent, cross-agent system with explicit **mode routing** so asking for a single module optimization never triggers a full rewrite scaffold, and asking for a full rewrite executes **Zero-Stop** from baseline to PGO-tuned release binary.
+Most Rust skills cover only one slice of engineering — either style guidelines, code review, or migration checklists. **Luxury Rust** unifies them into one coherent, cross-agent system that **infers scope from your request and codebase**: asking to optimize a hot loop never dumps unwanted migration boilerplate, while asking to rewrite a whole repository runs **Zero-Stop** from baseline capture to PGO-tuned release binary.
 
 > [!IMPORTANT]
 > **100% Safe Rust & Zero-Stubs Policy:** Every scaffolded crate enforces `unsafe_code = "forbid"` (`#![forbid(unsafe_code)]`), bans `todo!()` / `unimplemented!()` / production mocks, and gates completion on `cargo fmt --check`, `cargo clippy --all-targets -- -D warnings`, and `cargo test`.
@@ -92,39 +91,34 @@ npx skills add google/skills --skill migrate-to-rust -g
 
 </details>
 
-## Triggers & Modes
+## How It Adapts
 
-`luxury-rust` inspects your intent and routes automatically — no boilerplate flags required:
+No magic command flags or rigid phrasing required — just ask naturally with `luxury-rust`:
 
-### Mode A — Full Zero-Stop Rewrite / Migration
-
-- **CLI / Backend / Engine (no GUI):**
-  - `"Юзай luxury-rust и перепиши проект фулл на rust"`
+- **Full Legacy Rewrite (Headless CLI / Backend / Engine):**
   - `"Use luxury-rust and rewrite this project completely in Rust"`
-- **Desktop App with Native GPUI:**
+  - `"Юзай luxury-rust и перепиши проект фулл на rust"`
+- **Full Rewrite or New App with Native GPUI:**
+  - `"Use luxury-rust and build a native GPUI desktop client for this service"`
   - `"Юзай luxury-rust и перепиши проект на rust с GPUI"`
-  - `"Use luxury-rust and rewrite this app in Rust with GPUI"`
-
-### Mode B — Direct Craft, Optimization & Code Review
-
-- **Build / Feature / Refactor:**
-  - `"Юзай luxury-rust: создай быстрый HTTP gateway на hyper и tower"`
+- **In-Place Feature / Refactor / Architecture:**
   - `"Use luxury-rust to design and implement a typed config loader"`
-- **Optimize / Profile:**
-  - `"Юзай luxury-rust: оптимизируй этот hot-loop, убери аллокации и подключи PGO"`
-- **Code Review / Audit:**
-  - `"Юзай luxury-rust и проверь модуль src/store.rs"`
+  - `"Юзай luxury-rust: создай быстрый HTTP роутер на hyper и tower"`
+- **Performance Tuning (SoA / SIMD / PGO):**
+  - `"Юзай luxury-rust: оптимизируй этот hot-loop, убери аллокации и прогони PGO"`
+- **Prioritized Code Review:**
+  - `"Use luxury-rust to audit src/store.rs"` / `"Юзай luxury-rust и проверь модуль src/store.rs"`
 
-### Conditional GPUI Gate
+### UI Judgment
 
-| User Request Contains | Result |
+| Project Intent | Result |
 |---|---|
-| `с GPUI`, `на GPUI`, `GPUI`, `with GPUI` | Adds `crates/ui` with native `gpui` (`Entity`, `Context`, `Window`, Tailwind-like `div()`, `uniform_list`/`list` virtualization), isolated from `core` via typed commands & state events. |
-| No GPUI mention | Strictly **no** `gpui` and **no** GUI dependencies (`egui`, `iced`, `tauri`, etc.). Pure CLI, daemon/server, engine, or library. |
+| User wants a desktop GUI or GPUI interface | Creates `crates/ui` with native `gpui` (`Entity`, `Context`, `Window`, Tailwind-style `div()`, `uniform_list`/`list` virtualization), isolated from `core` via typed commands & events. |
+| CLI, library, daemon, backend, or engine | Strictly **no** `gpui` and **no** GUI dependencies (`egui`, `iced`, `tauri`, etc.). |
 
 ## Architecture
 
-Full rewrites scaffold a Clean / Hexagonal Cargo workspace (`./rust-app`):
+Full rewrites and new multi-layer apps follow a Clean / Hexagonal Cargo workspace (`./rust-app`):
 
 ```text
 rust-app/
@@ -133,7 +127,7 @@ rust-app/
 └── crates/
     ├── domain/                # Pure entities, value newtypes, port traits, thiserror errors (0 I/O deps)
     ├── core/                  # Business logic, SoA/SIMD engines, networking, DB adapters, workers
-    ├── ui/                    # Opt-in ONLY when GPUI is requested (Entity views, virtualized lists)
+    ├── ui/                    # Opt-in ONLY when desktop GUI / GPUI applies (Entity views, virtualized lists)
     └── app/                   # Composition root: tracing, config, DI wiring, optional mimalloc, main()
 ```
 
@@ -154,7 +148,7 @@ panic = "abort"
 
 | Component | Source / Purpose | Location |
 |---|---|---|
-| **Dual-Mode Router & Zero-Stop Contract** | Mode A full rewrite vs Mode B craft/optimize/review + strict GPUI gate | [`SKILL.md`](SKILL.md) |
+| **Intent-Adaptive Pipeline & Craft Rules** | Zero-Stop full rewrites, in-place craft/optimization/review, opt-in GPUI | [`SKILL.md`](SKILL.md) |
 | **Rust Best Practices** | Consolidated idiomatic Rust rules (mindset, ownership, types, errors, async, tests) | [`references/best-practices.md`](references/best-practices.md) |
 | **Behavioral Porting & Parity** | C/C++/Python/Go/JS/TS mapping tables, test-first porting, A/B parity & `PORTING.md` | [`references/porting-guide.md`](references/porting-guide.md) |
 | **Prioritized Code Review** | `Must fix / Should fix / Consider / What's already good` audit framework | [`references/review-guide.md`](references/review-guide.md) |
@@ -185,14 +179,14 @@ panic = "abort"
 
 ```text
 luxury-rust/
-├── SKILL.md                           # Dual-mode agent entry point (Zero-Stop Rewrite + Craft/Optimize/Review)
+├── SKILL.md                           # Intent-adaptive entry point (Zero-Stop Rewrite + Craft/Optimize/Review)
 ├── agents/openai.yaml                 # Codex interface metadata
 ├── assets/lints/                      # Drop-in strict Cargo lints.toml & clippy.toml
 ├── references/                        # 5 core guides + 6 canonical Rust reference digests
 ├── scripts/
 │   ├── scaffold_workspace.py          # Clean/Hexagonal workspace generator (CLI-only or --gpui)
 │   └── check_skill.py                 # Self-contained skill integrity, link & manifest validator
-├── evals/evals.json                   # Dual-mode behavioral assertions & RU/EN trigger tests
+├── evals/evals.json                   # Behavioral assertions & intent checks
 ├── tests/test_skill_repo.py           # Automated unit test suite
 ├── THIRD_PARTY_NOTICES.md             # Attribution for integrated MIT BeautifulRust material
 └── LICENSE                            # MIT License

@@ -69,11 +69,11 @@ Always verify current versions and compatibility via `cargo search <crate>` or c
 
 ## 3. Conditional GPUI Architecture (`crates/ui`)
 
-### Trigger Rule (Strict)
-- **ONLY** create `crates/ui` and add `gpui` if the user explicitly asks for GPUI (`"с GPUI"`, `"на GPUI"`, `"GPUI"`, `"with GPUI"`).
-- **NEVER** add `gpui`, `gpui-component`, `egui`, `iced`, `tauri`, or any windowing crate when the user did not ask for GPUI.
+### UI Scope Judgment
+- **ONLY** create `crates/ui` and add `gpui` when the user wants a desktop GUI / GPUI interface (or the target application is inherently a GPUI desktop app).
+- **NEVER** pull `gpui`, `gpui-component`, `egui`, `iced`, `tauri`, or any windowing crate into headless CLIs, libraries, servers, daemons, or engines.
 
-### GPUI Engineering Blueprint (When Requested)
+### GPUI Engineering Blueprint (When Applicable)
 1. **Verify exact `gpui` version / git rev first:** GPUI evolves rapidly (Zed `gpui` crate vs `gpui-component` / `gpui-ce`). Check crates.io or the target workspace's existing `Cargo.lock` / Zed tag before pinning so `gpui` and `gpui-component` match cleanly.
 2. **Reactive State & Ownership:**
    - Model views as `Entity<AppState>` / `Entity<View>` structs implementing `Render`.

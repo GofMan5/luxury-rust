@@ -4,10 +4,10 @@ This repository publishes the **Luxury Rust** (`luxury-rust`) open-source Agent 
 
 ## Rules for Contributors and Agents
 
-1. Keep `SKILL.md` focused, token-efficient, and faithful to the dual-mode design:
-   - **Mode A (Rewrite):** full autonomous 4-stage Safe Rust migration pipeline.
-   - **Mode B (Craft / Optimize / Review):** direct feature, optimization, refactoring, and review workflows without generating unsolicited migration scaffolding.
-   - **Conditional GPUI Gate:** UI (`crates/ui` / `gpui`) is strictly opt-in when explicitly requested.
+1. Keep `SKILL.md` focused, token-efficient, and intent-adaptive:
+   - **Full Legacy Rewrite / Port:** complete autonomous 4-stage Safe Rust migration pipeline.
+   - **Greenfield / In-Place Craft, Optimization & Review:** proportional execution in the active codebase without generating unsolicited migration artifacts.
+   - **Opt-In GPUI:** `crates/ui` / `gpui` only when a desktop GUI / GPUI interface is part of the task.
 2. Preserve third-party attributions in `THIRD_PARTY_NOTICES.md` and `LICENSE`.
 3. Never commit build artifacts, `.profdata` / `.profraw`, `target/`, or `__pycache__/`.
 4. After any edit, run the full validation and test suite:

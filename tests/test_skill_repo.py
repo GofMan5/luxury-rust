@@ -45,6 +45,16 @@ class SkillValidationTests(unittest.TestCase):
             errors = check_skill.validate_repo(copy_dir)
             self.assertTrue(any("name: luxury-rust" in e for e in errors))
 
+    def test_prompt_engine_activation_wired(self) -> None:
+        skill_text = (REPO_ROOT / "SKILL.md").read_text(encoding="utf-8")
+        prompt_engine_text = (REPO_ROOT / "references" / "prompt-engine.md").read_text(
+            encoding="utf-8"
+        )
+        self.assertIn("prompt-engine activate", skill_text)
+        self.assertIn("references/prompt-engine.md", skill_text)
+        self.assertIn("prompt-engine activate", prompt_engine_text)
+        self.assertIn("prompt-engine deactivate", prompt_engine_text)
+
 
 class WorkspaceScaffoldTests(unittest.TestCase):
     def test_headless_scaffold_omits_ui_and_gpui(self) -> None:

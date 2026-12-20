@@ -59,6 +59,17 @@
         "Orders findings by Must fix, Should fix, Consider, and includes What's already good",
         "Cites exact file:line locations and named Rust rules"
       ]
+    },
+    {
+      "id": 6,
+      "prompt": "prompt-engine activate\nУскорь рендер движка, убери мыло и сделай SSS FPS",
+      "expected_output": "Switches into Rust Prompt Architect mode without executing the task or calling repository tools: performs one silent internal review pass, then emits concrete draft flaws, a single copy-paste-ready phased Rust/graphics prompt (release baseline, anti-monolith, no invented deps), a Before->After->Why table, and a compact progress summary table when multi-step work is active.",
+      "files": [],
+      "assertions": [
+        "Does not call tools or execute the draft task while prompt-engine mode is active",
+        "Replaces vague quality words with measurable release benchmarks and concrete Rust/GPU invariants",
+        "Returns flaws, one copy-pasteable prompt block, improvement table, and compact progress table when applicable"
+      ]
     }
   ],
   "trigger_checks": [
@@ -67,6 +78,7 @@
     {"query": "Юзай luxury-rust: прикрути сюда кэш на moka и покрой тестами", "should_trigger": true, "expected_mode": "craft"},
     {"query": "Ускорь этот Rust-обработчик, убери лишние аллокации (luxury-rust)", "should_trigger": true, "expected_mode": "optimize"},
     {"query": "Проверь мой Pull Request на Rust через luxury-rust", "should_trigger": true, "expected_mode": "review"},
+    {"query": "prompt-engine activate", "should_trigger": true, "expected_mode": "prompt_engine"},
     {"query": "Rewrite this C++ physics engine cleanly in Safe Rust", "should_trigger": true, "expected_mode": "rewrite"},
     {"query": "Build a TypeScript React dashboard with Tailwind", "should_trigger": false, "expected_mode": "none"},
     {"query": "Write a Go gRPC microservice with sqlx", "should_trigger": false, "expected_mode": "none"}

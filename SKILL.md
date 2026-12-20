@@ -6,7 +6,9 @@ description: >-
   A/B parity, LLVM PGO) when porting or rewriting a project in Rust, or works directly in place
   for greenfield features, refactoring, performance tuning, and prioritized code review using
   idiomatic Rust best practices and strict clippy lints. Uses native GPUI only when a desktop
-  GUI or GPUI interface is part of the request.
+  GUI or GPUI interface is part of the request. Also activates Rust Prompt Architect mode on
+  `prompt-engine activate` to turn rough drafts or agent reports into phased, copy-paste-ready
+  Rust engineering prompts without modifying code or calling tools.
 ---
 
 # Luxury Rust — Autonomous Safe Rust Pipeline & Craft Standard
@@ -33,6 +35,12 @@ only the artifacts the task actually warrants:
   refactor a module, speed up a hot path, or review Rust code inside an existing repo, work
   directly in place using Section 4 — do **not** generate unsolicited `./rust-app` scaffolding
   or migration checklists.
+- **Prompt Architect Mode (`prompt-engine activate`):** When the user sends
+  `prompt-engine activate` (in any chat), load [prompt-engine.md](references/prompt-engine.md)
+  and switch strictly to rewriting raw drafts and agent reports into phased, copy-paste-ready
+  Rust engineering prompts (no tool calls, no task execution, 4-part output with compact
+  progress table) until `prompt-engine deactivate` or an explicit meta-command (such as updating
+  this skill).
 
 **Zero-Stop Contract:** Work autonomously from start to finish. Infer ordinary architectural and
 implementation choices from the codebase; do **not** stall asking for plan approval, build/test
@@ -139,7 +147,7 @@ Apply the track that matches what the user wants done in the existing codebase:
 
 ## 5. Bundled References & Tools
 
-- **Core Guides:** [best-practices.md](references/best-practices.md), [architecture-and-crates.md](references/architecture-and-crates.md), [porting-guide.md](references/porting-guide.md), [review-guide.md](references/review-guide.md), [pgo-and-performance.md](references/pgo-and-performance.md)
+- **Core Guides:** [best-practices.md](references/best-practices.md), [architecture-and-crates.md](references/architecture-and-crates.md), [porting-guide.md](references/porting-guide.md), [review-guide.md](references/review-guide.md), [pgo-and-performance.md](references/pgo-and-performance.md), [prompt-engine.md](references/prompt-engine.md)
 - **Canonical Digests:** [rust-api-guidelines.md](references/rust-api-guidelines.md), [effective-rust.md](references/effective-rust.md), [rust-design-patterns.md](references/rust-design-patterns.md), [microsoft-rust-guidelines.md](references/microsoft-rust-guidelines.md), [google-rust-style-guide.md](references/google-rust-style-guide.md), [bevy.md](references/bevy.md)
 - **Drop-In Lints:** [lints.toml](assets/lints/lints.toml), [clippy.toml](assets/lints/clippy.toml)
 - **Scripts:** [scaffold_workspace.py](scripts/scaffold_workspace.py), [check_skill.py](scripts/check_skill.py)

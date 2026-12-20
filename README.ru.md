@@ -43,6 +43,9 @@ npx skills add google/skills --skill migrate-to-rust -g
 - *«Юзай luxury-rust: оптимизируй этот парсер, убери аллокации»* → замеряет бейзлайн, убирает лишние `.clone()`/аллокации, переводит горячие структуры на SoA/SIMD/zero-copy, проверяет эквивалентность вывода и отчитывается замерами до/после.
 - *«Юзай luxury-rust и проверь модуль src/store.rs»* → проводит код-ревью по приоритетам (`Must fix` / `Should fix` / `Consider` / `What's already good`) без самовольного переписывания кода.
 
+### Режим промпт-инженера Rust (`prompt-engine activate`)
+- *`prompt-engine activate`* → включает в любом чате режим Prompt Architect без вызова инструментов и выполнения черновика: разбирает ошибки исходника, выдаёт готовый поэтапный промпт в одном блоке кода, таблицу «Было → Стало → Зачем» и компактную сводку прогресса. Выход: `prompt-engine deactivate`.
+
 ### Логика по UI (GPUI)
 - Если в задаче нужен десктопный GUI / GPUI — строится нативный `crates/ui` на `gpui`.
 - Если задача про CLI, сервер, библиотеку, демон или движок — никаких GUI-крейтов не добавляется.
@@ -55,6 +58,7 @@ npx skills add google/skills --skill migrate-to-rust -g
 - Методика код-ревью ([`references/review-guide.md`](references/review-guide.md))
 - Clean/Hexagonal архитектура, матрица крейтов и архитектура GPUI ([`references/architecture-and-crates.md`](references/architecture-and-crates.md))
 - SoA/SIMD и конвейер LLVM PGO ([`references/pgo-and-performance.md`](references/pgo-and-performance.md))
+- Развивающийся плейбук промпт-инженера Rust для команды `prompt-engine activate` ([`references/prompt-engine.md`](references/prompt-engine.md))
 - Строгие конфиги [`assets/lints/lints.toml`](assets/lints/lints.toml) и [`assets/lints/clippy.toml`](assets/lints/clippy.toml)
 - Генератор workspace [`scripts/scaffold_workspace.py`](scripts/scaffold_workspace.py) и валидатор [`scripts/check_skill.py`](scripts/check_skill.py)
 

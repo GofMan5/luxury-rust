@@ -36,6 +36,7 @@ REQUIRED_FILES = (
     "references/review-guide.md",
     "references/architecture-and-crates.md",
     "references/pgo-and-performance.md",
+    "references/prompt-engine.md",
     "references/rust-api-guidelines.md",
     "references/effective-rust.md",
     "references/rust-design-patterns.md",

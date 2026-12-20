@@ -108,6 +108,8 @@ No magic command flags or rigid phrasing required — just ask naturally with `l
   - `"Юзай luxury-rust: оптимизируй этот hot-loop, убери аллокации и прогони PGO"`
 - **Prioritized Code Review:**
   - `"Use luxury-rust to audit src/store.rs"` / `"Юзай luxury-rust и проверь модуль src/store.rs"`
+- **Rust Prompt Architect Mode (`prompt-engine activate`):**
+  - `"prompt-engine activate"` → locks the chat into a zero-tool, copy-paste-ready Rust prompt architect that turns raw drafts and agent reports into phased engineering prompts with a compact progress summary table. Exit with `"prompt-engine deactivate"`.
 
 ### UI Judgment
 
@@ -154,6 +156,7 @@ panic = "abort"
 | **Prioritized Code Review** | `Must fix / Should fix / Consider / What's already good` audit framework | [`references/review-guide.md`](references/review-guide.md) |
 | **Architecture & Crate Matrix** | Clean/Hexagonal boundaries, curated production crates, native GPUI blueprint | [`references/architecture-and-crates.md`](references/architecture-and-crates.md) |
 | **SoA/SIMD & LLVM PGO** | 4-stage performance staircase, data-oriented layouts, `llvm-profdata` PGO recipe | [`references/pgo-and-performance.md`](references/pgo-and-performance.md) |
+| **Rust Prompt Architect (`prompt-engine activate`)** | Evolving zero-tool prompt rewriter, 1-pass review checklist, real engine/security/Windows patterns & progress table | [`references/prompt-engine.md`](references/prompt-engine.md) |
 | **Canonical Rust Digests** | Rust API Guidelines, Effective Rust, Design Patterns, Microsoft, Google Style, Bevy ECS | [`references/`](references/) |
 | **Drop-In Strict Lints** | `unsafe_code = "forbid"`, `clippy::pedantic`, `unwrap_used = "warn"`, `max-fn-params-bools = 0` | [`assets/lints/`](assets/lints/) |
 
@@ -182,7 +185,7 @@ luxury-rust/
 ├── SKILL.md                           # Intent-adaptive entry point (Zero-Stop Rewrite + Craft/Optimize/Review)
 ├── agents/openai.yaml                 # Codex interface metadata
 ├── assets/lints/                      # Drop-in strict Cargo lints.toml & clippy.toml
-├── references/                        # 5 core guides + 6 canonical Rust reference digests
+├── references/                        # 6 core guides (incl. prompt-engine.md) + 6 canonical Rust digests
 ├── scripts/
 │   ├── scaffold_workspace.py          # Clean/Hexagonal workspace generator (CLI-only or --gpui)
 │   └── check_skill.py                 # Self-contained skill integrity, link & manifest validator

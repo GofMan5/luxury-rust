@@ -57,6 +57,7 @@ Distilled from real iterative agent runs. Replace vague requests (*"high FPS"*, 
 - **Separate hot vs cold paths:** allow allocations on init, resize, and asset load; allow `Arc<T>` for immutable shared data. Reuse arenas, scratch `Vec`s, and pre-allocated staging buffers.
 - **Non-blocking GPU readbacks:** replace per-slot `mpsc::sync_channel(1)` + fresh `Vec` allocations with reusable slot buffers and pre-created `Arc<AtomicU8>` readiness flags.
 - **Safe validation caching:** never blindly drop per-frame asset/surface validation. Cache by ABA-safe identity (`Weak`/generation/`revision`/dirty flag), keep O(1) budget checks per frame, and require a unit test proving invalid replacements (e.g., `NaN` with reused ID) are still caught.
+- **Zero-dep safe Hot-Reload (`WGSL` / assets / scenes):** avoid pulling `notify`/`unsafe` watchers when a debounced (`~250 ms`) `cap_std` + `is_reparse` poller suffices; silently retry Windows `os error 32/33` (`SharingViolation`) and empty/partial writes on the next window; wrap `wgpu` shader/pipeline rebuilds in `device.push_error_scope(ErrorFilter::Validation)` + `pop_error_scope()` with a dual-backend GPU test proving pixel-identical Last-Known-Good rollback on deliberately broken WGSL; never silently overwrite `dirty` or `play_active` editor state (use a non-destructive `Reload / Keep` conflict banner); defer shared `Arc` asset swaps via `Arc::get_mut` + pending queue on the tick boundary.
 
 ### 4.3 Windows Release Packaging & Fault Tolerance
 
@@ -119,3 +120,4 @@ Cross-reference related guides when adapting technical requirements: [best-pract
 - **2026-12-23 (`v0.1.0` GA):** Added rule to compute release-manifest crate counts dynamically from `cargo metadata --offline --locked` instead of hardcoding stale constants.
 - **2026-12-23 (`1.1` warp divergence & `wgpu` coupling):** Added fragment upsample inline-fallback warp-divergence cost check (quality vs `4K` savings) and exact transitive `wgpu`/duplicate-font-stack checks before merging `egui`/`skrifa` PRs.
 - **2026-12-25 (`wgpu 30` & `epaint 0.38` migration):** Added `naga 30` `enable wgpu_binding_array;`, fallible `get_mapped_range()`, `epaint 0.38` `TexturesDelta::clear()` drop-panic guard, font tofu (`↺`/`→`) regression check, and `cargo tree -d` zero-duplicate peer alignment rule.
+- **2026-12-25 (zero-dep Hot-Reload):** Added `cap_std` debounced poller (`os error 32/33` retry), `wgpu` `push_error_scope(Validation)` pixel-identical Last-Known-Good GPU test, `dirty`/`play_active` conflict banner, and `Arc::get_mut` deferred swap patterns.
